@@ -1,0 +1,6 @@
+numpy>=2
+scipy
+qutip>=5.3
+scqubits
+matplotlib
+pytest
