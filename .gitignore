@@ -1,48 +1,28 @@
-# OS/editor
-.DS_Store
-.vscode/
-
-# Python
-__pycache__/
-*.py[cod]
+# Local environments and editors
 .venv/
 venv/
-env/
+.env
+.env.*
+.vscode/
+.DS_Store
 
-# Local tooling/session artifacts
-.agents/
-files/
-
-# Local research library, backups and notes
-/.local/
-/Drag Papers/
-/Simulation and Documentation/
-/output/
-/*.docx
-/*.skill
-/SKILL.md
-/scripts/run_fixed_pulse_across_transmons.py
-/docs/figures/
-/docs/research_log.tex
-/docs/presentation.tex
-/docs/section*
-/test/
-
-# Build and test artifacts
-.pytest_cache/
+# Python builds and caches
+__pycache__/
+*.py[cod]
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
 build/
 dist/
+
+# Local simulation and plotting output
+/results/
+/mpl/
+
+# LaTeX build files
 *.aux
 *.fls
 *.fdb_latexmk
 *.log
+*.out
 *.synctex.gz
-
-# Local environment link
-/.venv
-/mpl/
-/results/
-/phase4-notes/
-
-.ruff_cache/

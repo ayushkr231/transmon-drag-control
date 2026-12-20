@@ -1,31 +1,53 @@
 # DRAG control and pulse transfer in superconducting transmons
 
-How accurately can a short microwave pulse flip a transmon qubit? Can a pulse calibrated for one device work on another with the same qubit frequency?
+**Ayush Kumar** · Indian Institute of Science Education and Research Bhopal
 
-This project compares Gaussian, first-order DRAG and fifth-order DRAG pulses for an $X_\pi$ gate. It uses scqubits to calculate the transmon spectrum and QuTiP to simulate the three lowest energy levels without decoherence.
+How accurately can a short microwave pulse flip a transmon qubit? Can the same calibration work on a second device with the same qubit frequency?
 
-[Two-page report](docs/report/DRAG-transmons.pdf) · [LaTeX source](docs/report/DRAG-transmons.tex) · [Figures](docs/report/figures/)
+[Two-page report](docs/report/DRAG-transmons.pdf) · [Numerical verification](docs/validation/numerical-verification.pdf) · [Reference data](data/) · [LaTeX source](docs/report/DRAG-transmons.tex)
 
 ## Results
 
-For a 6 ns gate on the 5 GHz reference transmon with −400 MHz anharmonicity, the simulated gate error fell from 1.48% with a Gaussian pulse to 0.0592% with first-order DRAG and 0.000362% with fifth-order DRAG.
+For a 6 ns $X_\pi$ gate on a 5 GHz transmon with −400 MHz anharmonicity, the simulated gate error fell from **1.48%** with a Gaussian pulse to **0.0592%** with first-order DRAG and **0.000362%** with fifth-order DRAG.
 
-Matching the qubit frequency alone did not preserve gate performance. We varied the parameters of a single transmon design and normalized the drive coupling for each device. The study leaves open how the devices would respond to the same laboratory voltage.
+![Gate error and final leakage versus gate duration for Gaussian, first-order DRAG and fifth-order DRAG pulses](docs/report/figures/gate-duration.png)
+
+The dotted line marks 6 ns. Gate error averages over six input states. Leakage measures the final population of the third level for an initial ground state.
+
+Matching the qubit frequency alone did not preserve gate performance. At −200 MHz, recalculating the first-order DRAG correction for that device reduced gate error from 5.80% to 2.36%. At −300 MHz, the reference calibration performed slightly better.
+
+The model uses scqubits for the transmon spectrum and QuTiP for three-level dynamics in the rotating-wave approximation. It excludes decoherence. All devices share one circuit topology, with the drive coupling normalized separately for each device. Transfer of a fixed laboratory voltage remains an open question.
+
+## Reproduce the report
+
+Run these commands from the repository root on macOS or Linux. The tested environment uses Python 3.12.3 on Apple silicon.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-tested.txt -e ".[dev]"
+python -m pytest -q
+python scripts/plot_report_figures.py
+```
+
+The last command rebuilds [all three figures](docs/report/figures/) in `results/report/` from the included reference data and pulse functions. To compile the report with the supplied vector figures, run `cd docs/report && tectonic DRAG-transmons.tex` in a separate shell with Tectonic installed.
+
+For other supported Python versions (3.12 or later), install with `python -m pip install -e ".[dev]"` to let pip resolve compatible versions.
 
 ## Run the simulations
 
-Use Python 3.12 or later. On macOS or Linux, run these commands from the repository root.
-
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest -q
 python scripts/run_drag_benchmark.py
 python scripts/run_pulse_transfer.py
+python scripts/validate_convergence.py
+python scripts/plot_drag_benchmark.py
+python scripts/plot_pulse_transfer.py
+python scripts/plot_report_figures.py --data results/data --output results/report-rerun
 ```
 
-The scripts save numerical results, calibration settings and final evolution operators in `results/data/`. For a repeat run, pass a fresh directory to both simulation scripts with `--output` to preserve earlier results.
+New runs write to `results/`. The simulation scripts protect existing data. For a repeat run, pass `--output results/run2/data` to the first three commands, `--results results/run2` to the next two, and `--data results/run2/data --output results/run2/report` to the last.
+
+The [reference datasets](data/) contain 610 simulations from commit `888060e`. Each sweep pairs a CSV of observables with an NPZ of complex evolution matrices by `simulation_id`. The JSON files record the calibration, grids, solver settings and software versions.
 
 ## References
 
