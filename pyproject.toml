@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = ["numpy>=2", "scipy", "qutip>=5.3", "scqubits", "matplotlib"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "sympy"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -49,6 +49,17 @@ New runs write to `results/`. The simulation scripts protect existing data. For 
 
 The [reference datasets](data/) contain 610 simulations from commit `888060e`. Each sweep pairs a CSV of observables with an NPZ of complex evolution matrices by `simulation_id`. The JSON files record the calibration, grids, solver settings and software versions.
 
+## Check the comparison with Motzoi et al.
+
+```bash
+python scripts/compare_motzoi.py
+python scripts/verify_motzoi.py
+```
+
+The first command interpolates [estimates digitized from Figure 1](data/validation/motzoi_fig1.csv) on the plot’s logarithmic error axis. It compares the published coupling ratio with the fitted transmon ratio and writes `figure1.csv` and `numerical-verification.pdf` to `results/validation/`. The paper’s caption does not specify the DRAG order, so Eq. (10) serves as a comparison.
+
+The PDF’s second page records the original checks. The second command repeats the symbolic and numerical checks and prints the differences from an independent SciPy integration of all 610 gates.
+
 ## References
 
 - [Koch et al., Physical Review A 76, 042319 (2007)](https://doi.org/10.1103/PhysRevA.76.042319)
