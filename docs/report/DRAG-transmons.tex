@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=21mm,vmargin=18mm]{geometry}
+\usepackage{graphicx,amsmath,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={DRAG control and pulse transfer in superconducting transmons},pdfauthor={Ayush Kumar}}
+\definecolor{ink}{HTML}{153650}
+\definecolor{accent}{HTML}{006C62}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\running}[2]{{\small\sffamily\color{accent}\textbf{#1}\hfill Ayush Kumar \quad / \quad #2}\par\vspace{5pt}{\color{accent}\hrule}\vspace{8pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\capline}[2]{{\small\textbf{\color{accent}#1.} #2\par}}
+\newcommand{\fig}[3]{\par\vspace{4pt}\includegraphics[width=\linewidth]{figures/#2.pdf}\par\vspace{-1pt}\capline{Figure #1}{#3}}
+\begin{document}
+\running{QUANTUM CONTROL \quad / \quad PHYSICAL-TRANSMON STUDY}{1}
+{\fontsize{21}{23}\selectfont\bfseries\color{ink}DRAG control and pulse transfer in\\superconducting transmons\par}
+\vspace{6pt}
+A microwave pulse intended to flip a qubit can also excite the third level of a transmon. We tested how well derivative removal by adiabatic gate (DRAG) suppresses this leakage and improves the accuracy of the flip.
+
+We simulated a 6\,ns $X_\pi$ gate. A Gaussian pulse gave a gate error of $1.48\%$. First-order DRAG reduced it to $0.0592\%$, and fifth-order DRAG brought it down to $0.000362\%$.
+\sub{How the pulse changes}
+We used a transmon [1] with a 5\,GHz qubit transition and a 4.6\,GHz transition from $|1\rangle$ to $|2\rangle$. The difference between these frequencies gives the anharmonicity, $\Delta/2\pi=-400$\,MHz.
+
+The Gaussian pulse has area $\pi$ and width $t_g/2$. DRAG adds a second component proportional to the slope of the Gaussian and adjusts the drive frequency during the pulse [2]. The fifth-order correction also changes the main pulse envelope.
+\fig{1}{pulse-waveforms}{Pulse components for a 6\,ns gate. The main envelopes overlap closely. The second component changes sign halfway through the pulse, when the Gaussian reaches its peak.}
+\sub{Gate error and leakage measure different effects}
+Gate error $1-F_g$ measures how far the final state falls short of the target, averaged over six input states [2]. For leakage, we start in $|0\rangle$ and measure the probability of finding the transmon in $|2\rangle$ at the end of the pulse.
+
+At 6\,ns, going from first- to fifth-order DRAG reduced gate error by a factor of 163. Leakage fell from $1.19\times10^{-5}$ to $3.62\times10^{-6}$, a factor of 3.3. Measuring leakage alone would miss much of the improvement.
+\fig{2}{gate-duration}{Gate error and final leakage for 31 gate durations. The dotted lines mark 6\,ns. At 15\,ns, both DRAG pulses gave leakage near $2\times10^{-9}$, yet their gate errors differed by nearly four orders of magnitude.}
+\newpage
+\running{QUANTUM CONTROL \quad / \quad PULSE TRANSFER}{2}
+{\fontsize{19}{22}\selectfont\bfseries\color{ink}Can one calibration work across devices?\par}
+\vspace{6pt}
+We kept the qubit frequency at 5\,GHz and varied the Josephson and charging energies, $E_J$ and $E_C$. This changed both the anharmonicity and the relative strength of the two transitions, $\lambda=|n_{12}|/|n_{01}|$.
+
+We compared two ways of setting the first-order DRAG correction for a 6\,ns gate. The first used the reference transmon's values of $\Delta/2\pi=-400$\,MHz and $\lambda=1.35581$ for every device. The second used each device's own values.
+\fig{3}{pulse-transfer}{Gate error and final leakage for 26 values of anharmonicity. The dotted line marks the reference device, where the two calibrations coincide. Markers show simulated values.}
+\sub{When recalibration helped}
+At $-200$\,MHz, using the device's own parameters reduced gate error from $5.80\%$ to $2.36\%$ and leakage from $5.00\%$ to $1.59\%$. At $-300$\,MHz, the reference pulse gave a slightly lower gate error. Recalculating the first-order correction did not always improve the gate.\par
+\vspace{6pt}
+\capline{Table 1}{Results for five transmons at 6\,ns. The entries are probabilities, expressed as fractions.}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Gate error $1-F_g$}&\multicolumn{2}{c}{Leakage $P_2(t_g\mid0)$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\Delta/2\pi$ (MHz)&Reference&Device-specific&Reference&Device-specific\\
+\midrule
+$-500$&$1.28\times10^{-3}$&$2.52\times10^{-4}$&$6.11\times10^{-5}$&$4.38\times10^{-7}$\\
+$-400$&$5.92\times10^{-4}$&$5.92\times10^{-4}$&$1.19\times10^{-5}$&$1.19\times10^{-5}$\\
+$-300$&$2.55\times10^{-3}$&$2.66\times10^{-3}$&$8.03\times10^{-4}$&$1.02\times10^{-3}$\\
+$-250$&$1.37\times10^{-2}$&$7.72\times10^{-3}$&$9.48\times10^{-3}$&$4.52\times10^{-3}$\\
+$-200$&$5.80\times10^{-2}$&$2.36\times10^{-2}$&$5.00\times10^{-2}$&$1.59\times10^{-2}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{What the comparison tells us}
+Devices with the same qubit frequency responded differently to the same normalized pulse. All devices shared the same circuit topology. We normalized the $|0\rangle$ to $|1\rangle$ drive coupling separately for each device, so we tested transfer of the normalized control envelope. Applying the same laboratory voltage to different circuits remains an open question.
+
+The simulations used three energy levels and the rotating-wave approximation. They exclude decoherence, so the small errors at long gate times describe an idealized system.
+\vfill
+{\small\textbf{\color{ink}References}\par
+[1] J. Koch et al., \href{https://doi.org/10.1103/PhysRevA.76.042319}{Phys. Rev. A \textbf{76}, 042319 (2007).}\par
+[2] F. Motzoi et al., \href{https://doi.org/10.1103/PhysRevLett.103.110501}{Phys. Rev. Lett. \textbf{103}, 110501 (2009).}\par}
+\end{document}
